@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bóveda Familiar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pantalla de Acceso -->
+    <div class="container" id="authSection">
+        <h2>Acceso Familiar</h2>
+        <div class="add-form">
+            <input type="email" id="email" placeholder="Correo electrónico">
+            <input type="password" id="authPassword" placeholder="Contraseña maestra">
+            <button id="btnLogin">Iniciar Sesión</button>
+            <button id="btnRegister" style="background-color: #007bff;">Crear Cuenta</button>
+        </div>
+        <p id="authError" style="color: red; font-size: 0.9em; text-align: center;"></p>
+    </div>
+
+    <!-- Pantalla Principal de la Bóveda (Oculta al inicio) -->
+    <div class="container" id="appSection" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Mi Biblioteca</h2>
+            <button id="btnLogout" style="background-color: #dc3545; padding: 5px 10px; width: auto;">Salir</button>
+        </div>
+        
+        <div class="add-form">
+            <input type="text" id="platformName" placeholder="Ej: Steam, Netflix">
+            <input type="text" id="passwordValue" placeholder="Contraseña a guardar">
+            <button id="btnSave">Guardar Contraseña</button>
+        </div>
+
+        <ul id="passwordList"></ul>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
