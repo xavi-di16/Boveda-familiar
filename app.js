@@ -29,6 +29,9 @@ const passwordList = document.getElementById('passwordList');
 const platformInput = document.getElementById('platformName');
 const passwordValueInput = document.getElementById('passwordValue');
 
+const checkUsername = document.getElementById('checkUsername');
+const usernameValueInput = document.getElementById('usernameValue');
+
 // Usuario actual
 let currentUser = null;
 let unsubscribeSnapshot = null; // Para detener la escucha de la base de datos al cerrar sesión
@@ -159,3 +162,5 @@ function loadPasswords() {
             `;
             passwordList.appendChild(li);
         });
+    }); 
+}
