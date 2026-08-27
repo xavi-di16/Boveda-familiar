@@ -5,7 +5,7 @@ import { getFirestore, collection, addDoc, query, where, onSnapshot } from "http
 
 // Tus llaves exactas
 const firebaseConfig = {
-  apiKey: "AIzaSyBfwPlMwZzgJA3Kbn4EY4Fa4SWUcsak66E",
+  apiKey: "AIzaSyBfwPlMwZzgJA3Kbn4EY4Fa4SWUCsaK66E",
   authDomain: "micontra-xvr.firebaseapp.com",
   projectId: "micontra-xvr",
   storageBucket: "micontra-xvr.firebasestorage.app",
