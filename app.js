@@ -83,27 +83,42 @@ onAuthStateChanged(auth, (user) => {
 });
 
 // ----------------- BASE DE DATOS (FIRESTORE) ----------------- //
+// Mostrar u ocultar el input de usuario
+checkUsername.addEventListener('change', (e) => {
+    if (e.target.checked) {
+        usernameValueInput.style.display = 'block';
+    } else {
+        usernameValueInput.style.display = 'none';
+        usernameValueInput.value = ''; // Lo vaciamos por si se arrepienten
+    }
+});
 
 // Guardar nueva contraseña
 document.getElementById('btnSave').addEventListener('click', async () => {
     const platform = platformInput.value.trim();
     const pass = passwordValueInput.value.trim();
+    // Si la cajita está tildada, guardamos el texto; si no, guardamos vacío
+    const userAccount = checkUsername.checked ? usernameValueInput.value.trim() : "";
 
     if (platform === "" || pass === "") {
-        alert("Completá todos los campos");
+        alert("Completá la plataforma y la contraseña");
         return;
     }
 
     try {
-        // Guardamos en la colección "passwords"
         await addDoc(collection(db, "passwords"), {
-            userId: currentUser.uid, // Clave para que sea privada
+            userId: currentUser.uid,
             name: platform,
+            username: userAccount, // Guardamos el nuevo campo en Firebase
             password: pass
         });
         
+        // Limpiamos todo después de guardar
         platformInput.value = '';
         passwordValueInput.value = '';
+        usernameValueInput.value = '';
+        checkUsername.checked = false;
+        usernameValueInput.style.display = 'none';
     } catch (error) {
         console.error("Error al guardar: ", error);
     }
@@ -128,8 +143,19 @@ function loadPasswords() {
         passwordList.innerHTML = '';
         passwordsArray.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `<strong>${item.name}</strong> <span>${item.password}</span>`;
+            li.style.flexDirection = 'column'; // Para que en el celu quede un dato abajo del otro
+            li.style.alignItems = 'flex-start';
+            li.style.gap = '8px';
+            
+            // Si hay usuario guardado, preparamos el HTML para mostrarlo
+            let userHtml = item.username ? `<div style="font-size: 0.85rem; color: #0063B1; font-family: 'Segoe UI';">👤 ${item.username}</div>` : '';
+            
+            li.innerHTML = `
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <strong>${item.name}</strong>
+                    <span>${item.password}</span>
+                </div>
+                ${userHtml}
+            `;
             passwordList.appendChild(li);
         });
-    });
-}
