@@ -1,43 +1,138 @@
+/* Reseteo básico y tipografía oficial de Windows */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
+    background-color: #F3F3F3; /* Gris claro tipo panel de configuración */
+    color: #333333;
     display: flex;
     justify-content: center;
-    padding: 50px;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px; /* Margen de seguridad para celulares */
 }
+
 .container {
-    background: white;
-    padding: 20px;
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 400px;
+    padding: 25px 20px;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-top: 5px solid #0063B1; /* Acento Azul Windows */
 }
+
+h2 {
+    color: #0063B1;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.4rem;
+}
+
+/* Formularios cómodos para Mobile */
 .add-form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 15px; /* Separación ideal para no errarle con el dedo */
+    margin-bottom: 30px;
 }
-input, button {
-    padding: 10px;
+
+input {
+    width: 100%;
+    padding: 14px; /* Inputs más gorditos */
+    border: 1px solid #CCCCCC;
     border-radius: 4px;
-    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    background-color: #FAFAFA;
 }
+
+input:focus {
+    border-color: #0063B1;
+    background-color: #FFFFFF;
+}
+
+/* Botones estilo sistema */
 button {
-    background-color: #28a745;
-    color: white;
+    width: 100%;
+    padding: 14px;
     border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
 }
+
+button:active {
+    opacity: 0.8;
+    transform: scale(0.98); /* Efecto de hundimiento al tocar */
+}
+
+#btnLogin {
+    background-color: #0063B1; /* Azul Windows */
+    color: white;
+}
+
+#btnRegister {
+    background-color: #FFFFFF;
+    color: #0063B1;
+    border: 1px solid #0063B1;
+    margin-top: -5px;
+}
+
+#btnSave {
+    background-color: #10893E; /* Verde Defender (Seguro) */
+    color: white;
+}
+
+#btnLogout {
+    background-color: transparent;
+    color: #D13438; /* Rojo Advertencia Windows */
+    border: 1px solid #D13438;
+    padding: 8px 12px;
+    width: auto;
+    font-size: 0.9rem;
+}
+
+/* Biblioteca de contraseñas */
 ul {
     list-style-type: none;
-    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
+
 li {
-    background: #eee;
-    margin-bottom: 5px;
-    padding: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid #E6E6E6;
+    border-left: 4px solid #0063B1; /* Etiqueta lateral azul */
+    padding: 15px;
     border-radius: 4px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    word-break: break-all; /* Evita que las contraseñas largas rompan la pantalla */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+li strong {
+    color: #333333;
+    font-size: 1.1rem;
+    margin-right: 15px;
+}
+
+li span {
+    color: #555555;
+    font-family: Consolas, monospace; /* Fuente de código para las contraseñas */
+    font-size: 1rem;
+    background-color: #F3F3F3;
+    padding: 4px 8px;
+    border-radius: 4px;
 }
